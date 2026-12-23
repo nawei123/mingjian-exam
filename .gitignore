@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/*.py
+!/*.html
+!/*.js
+!/*.md
+!/requirements.txt
+!/模型校验.txt
+!/start.*
+!/.github/
+!/.github/workflows/
+!/.github/workflows/test.yml

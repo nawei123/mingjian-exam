@@ -1,0 +1,73 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>明鉴 · 手机核验</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:520px;background:#f2f6f6;color:#13333d;font:16px/1.6 system-ui}header{background:radial-gradient(circle at 96% 20%,#167968,#103243 70%);color:white;padding:28px 22px 42px;border-radius:0 0 28px 28px}small{color:#618080}header small{color:#a8e7d8}h1{font-size:26px;margin:10px 0 0}main{margin:-24px 16px 28px}article{padding:18px;background:white;border-radius:19px;box-shadow:0 6px 20px #123b4710;margin-bottom:14px;animation:rise .32s ease-out}article+article{animation-delay:60ms}b{font-size:18px}img{display:block;max-width:100%;height:116px;margin:8px auto;border-radius:9px}img:not([src]){display:none}button{border:0;border-radius:12px;background:#e5f4f1;color:#056b5d;padding:13px;font:bold 16px system-ui;cursor:pointer;min-height:48px}button:active{transform:scale(.97)}.row{display:flex;gap:10px;margin-top:14px}.row button:first-child{flex:1}button+button{background:#f2f5f7;color:#46606a}#check{background:#087961;color:white;width:100%}button:disabled{opacity:.5}#result{white-space:pre-line;font-variant-numeric:tabular-nums}#result:empty{display:none}#msg{color:#a34622}footer{font-size:13px;color:#607580;margin-top:20px}@keyframes rise{from{opacity:.1;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transform:none!important}}
+:root{--ink:#132747;--edge:inset 0 1px 1px #fff,inset 1px 0 2px #ffffffba,inset 0 -1px 3px #6083c122,0 9px 28px #3449820e,0 2px 4px #36558108;--glass:linear-gradient(124deg,#ffffffc4,#ffffff73)}
+body{isolation:isolate;background:#e9f0fb;color:var(--ink);min-height:100vh}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 48% 60% at 7% 15%,#a7d9fa,transparent),radial-gradient(ellipse 45% 54% at 67% 0,#ffd5e9,transparent),radial-gradient(ellipse 44% 70% at 99% 49%,#a2e5ed,transparent),radial-gradient(ellipse 48% 56% at 30% 87%,#ceccfa,transparent),linear-gradient(145deg,#ddecff,#f7f4ff 55%,#e1f2fe)}
+aside,main header,.panel,.stat,dialog,article{background:var(--glass);border:1px solid #ffffffab;box-shadow:var(--edge);border-radius:24px;color:var(--ink)}
+aside,main header,dialog{backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%)}
+button,select,input{color:#1a355a;background:#ffffff96;border:1px solid #ffffffd9;border-radius:14px;box-shadow:0 2px 5px #254d8510,inset 0 1px #fff;font-family:inherit}
+button{border-radius:30px;position:relative;transition:transform .28s cubic-bezier(.2,.9,.28,1.55),box-shadow .28s,background .25s}
+button:active{transform:scale(.94)!important}
+.primary,.hero button,#check{color:white;border:1px solid #ffffff6e;background:linear-gradient(145deg,#406be1,#3b4bb2);box-shadow:inset 0 1px 3px #ffffff85,0 6px 15px #3548b52b}
+small,.muted,.foot,aside footer,footer{color:#455979}
+:focus-visible{outline:3px solid #375cd8;outline-offset:2px}
+dialog{background:linear-gradient(125deg,#fffffff7,#edf3ffed);padding:28px}dialog::backdrop{background:#162a503f}
+@keyframes arrive{from{opacity:.25;transform:translateY(9px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes gleam{from{transform:translateX(-70%) rotate(-18deg)}to{transform:translateX(150%) rotate(-18deg)}}
+@media(prefers-reduced-motion:no-preference){
+#page>*,article,dialog[open]{animation:arrive .42s cubic-bezier(.19,.8,.21,1) backwards}
+.stat{animation:arrive .42s calc(var(--i)*45ms) backwards}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 13px #374e8d24}button:disabled{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}}
+header{background:transparent;color:#102c50;padding:calc(24px + env(safe-area-inset-top)) 24px 38px;position:relative}header small{color:#354c70}header:after{content:'✦';position:absolute;right:26px;top:30px;display:grid;place-items:center;width:69px;height:69px;border-radius:50%;color:white;font-size:34px;background:radial-gradient(circle at 25% 18%,#fff,#8ed9ff 31%,#7279cd 70%,#e8c6fb);box-shadow:var(--edge)}header h1{max-width:74%;overflow-wrap:anywhere}
+article{padding:18px 19px;background:linear-gradient(120deg,#ffffffe6,#ffffff89)}article b{display:inline}.row button{border-radius:17px;background:#ffffffbd;color:#263963}.row button:first-child{color:#2945a4;background:#e4edffcf}#check{border-radius:18px;min-height:54px}#check:disabled{background:#53678b;opacity:.73}footer{color:#445575;padding-bottom:env(safe-area-inset-bottom)}#result{background:#fffffff2;font-weight:550}#result:not(:empty){animation:arrive .38s ease-out}
+
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+.primary,.hero button,#check{overflow:hidden;isolation:isolate}
+.primary:before,.hero button:before,#check:before{content:'';position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(90deg,transparent 34%,#ffffff45 50%,transparent 66%);transform:translateX(-90%)}
+.primary:hover:before,.hero button:hover:before,#check:enabled:hover:before{animation:gleam .8s ease-out}
+}
+@media print{*{animation:none!important;transition:none!important;print-color-adjust:exact}}
+</style>
+
+<header><small>明鉴　/　监考端</small><h1 id=title>正在连接考场…</h1><small id=room></small></header>
+<main><div id="labHost"></div><div id="oldPhone"><div id=entry></div><article id=result aria-live=polite></article><p id=msg></p><button id=check disabled>开始核验</button><div class=row><button id=next>清空并核验下一位</button></div></div><footer>仅在受信任的私人热点内使用。单张拍摄，不检测活体。请由监考人员最终确认。手机相册可能保留拍摄原片。连接限时 20 分钟。</footer></main>
+<script>/*NACL*/</script>
+<script>
+const key=Uint8Array.from(atob(location.hash.slice(1).replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+history.replaceState(null,'','/')
+const photos=['',''];let ready=false,busy=false,version=0
+async function send(d){
+ let request=Array.from(nacl.randomBytes(16)).join('-'),nonce=nacl.randomBytes(24)
+ let sealed=nacl.secretbox(new TextEncoder().encode(JSON.stringify({...d,request})),nonce,key)
+ let body=new Uint8Array(24+sealed.length);body.set(nonce);body.set(sealed,24)
+ let r=await fetch('/check',{method:'POST',body,signal:AbortSignal.timeout?.(18000)})
+ if(!r.ok)throw Error()
+ let buf=new Uint8Array(await r.arrayBuffer()),data=JSON.parse(new TextDecoder().decode(nacl.secretbox.open(buf.slice(24),buf.slice(0,24),key)))
+ if(request!==data.request)throw Error()
+ return data.answer
+}
+function draw(){
+ entry.innerHTML=['证件正面','现场人脸'].map((t,i)=>'<article><b>0'+(i+1)+'　'+t+'</b><br><small>'+(i?'请单人正视镜头，面部光线均匀':'横向拍摄，姓名与照片清晰无遮挡')+'</small><img id="p'+i+'"><div class=row><button onclick="pick('+i+',true)">拍摄'+(i?'人脸':'证件')+'</button><button onclick="pick('+i+',false)">从相册选</button></div></article>').join('')
+}
+function update(){check.disabled=busy||!ready||!photos.every(Boolean)||!!result.textContent;document.querySelectorAll('.row button').forEach(b=>b.disabled=busy||!ready)}
+function pick(i,camera){
+ let f=document.createElement('input');f.type='file';f.accept='image/*';if(camera)f.setAttribute('capture','environment')
+ f.onchange=async()=>{if(!f.files.length)return;let v=++version;busy=true;update();try{
+ let im=await createImageBitmap(f.files[0]),k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas')
+ c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close()
+ if(v!==version)return
+ check.textContent='开始核验';photos[i]=c.toDataURL('image/jpeg',.92);document.querySelector('#p'+i).src=photos[i];msg.textContent=result.textContent=''
+ }catch{msg.textContent='无法读取图片，请改用 JPG 格式'}finally{busy=false;update()}}
+ f.click()
+}
+/*LAB*/
+Lab.paint();draw();update()
+send({op:'info'}).then(r=>{document.querySelector('h1').textContent=r.title;room.textContent=r.room+' · 连接成功';ready=true;update()}).catch(()=>{document.querySelector('h1').textContent='连接失效，请重新扫码'})
+next.onclick=()=>{version++;check.textContent='开始核验';photos.fill('');draw();msg.textContent=result.textContent='';update();scrollTo(0,0)}
+check.onclick=async()=>{busy=true;update();check.textContent='正在核验…';msg.textContent=''
+ try{let r=await send({op:'verify',c:photos[0],b:photos[1]});result.textContent=r.error||['姓名检索　'+(r.name||'未识别')+' '+r.code,r.scores.length?'主比对 · 登记与现场评分 '+matchPoints(r.ratings[0])+' '+r.primary:'主比对未完成',r.scores.length===3?'登记与证件评分 '+matchPoints(r.ratings[1])+'\n现场与证件评分 '+matchPoints(r.ratings[2]):'证件交叉核验未完成','匹配评分满分 100，非身份概率','综合评价　'+r.status,r.reason,r.advice].join('\n');result.style.borderLeft='5px solid '+(r.status=='一致'?'#008365':'#ce692d');result.scrollIntoView({block:'center'})}
+ catch{msg.textContent='连接中断，请先在电脑核对记录，再重新扫码。'}finally{busy=false;check.textContent=result.textContent?'核验完成':'开始核验';update()}}
+</script></html>
